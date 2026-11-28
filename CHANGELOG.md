@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.2.1 — work-in-progress checkpoint
+
+- Add query parameter and hash fragment stripping in `defaultOutDirName()` for deterministic output directory names from URLs
+- Add 2 new unit tests: `strips query parameters from URL` and `strips hash fragment from URL` in `tests/inspection-files.test.mjs`
+- Full test suite: 22 tests pass (13 inspection-files unit tests + 7 inspect CLI integration tests + 2 new)
+
 ## 1.2.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
