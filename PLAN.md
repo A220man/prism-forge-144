@@ -14,7 +14,7 @@ Status: done
 
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
-- npm test runs the full suite (20 tests) and passes
+- npm test runs the full suite (22 tests) and passes
 
 Implementation: `scripts/inspect.mjs`, `lib/inspection-files.mjs`, `lib/probe.mjs`, `lib/server.mjs`
 

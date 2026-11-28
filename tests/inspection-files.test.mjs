@@ -52,6 +52,18 @@ describe('defaultOutDirName', () => {
     assert.ok(name.startsWith('inspect-example.com-blog-post'));
   });
 
+  test('strips query parameters from URL', () => {
+    const name = defaultOutDirName('https://example.com/blog/post?foo=bar', ORIGINAL_CWD);
+    assert.ok(name.startsWith('inspect-example.com-blog-post'));
+    assert.ok(!name.includes('foo'));
+  });
+
+  test('strips hash fragment from URL', () => {
+    const name = defaultOutDirName('https://example.com/blog/post#section', ORIGINAL_CWD);
+    assert.ok(name.startsWith('inspect-example.com-blog-post'));
+    assert.ok(!name.includes('section'));
+  });
+
   test('falls back for unknown input', () => {
     const name = defaultOutDirName('weird///input', ORIGINAL_CWD);
     assert.ok(name.startsWith('inspect-'));
