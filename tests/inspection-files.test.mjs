@@ -68,6 +68,13 @@ describe('defaultOutDirName', () => {
     const name = defaultOutDirName('weird///input', ORIGINAL_CWD);
     assert.ok(name.startsWith('inspect-'));
   });
+
+  test('strips www. prefix from hostname', () => {
+    const wwwName = defaultOutDirName('https://www.example.com/page', ORIGINAL_CWD);
+    const noWwwName = defaultOutDirName('https://example.com/page', ORIGINAL_CWD);
+    assert.strictEqual(wwwName, noWwwName);
+    assert.ok(wwwName.startsWith('inspect-example.com'));
+  });
 });
 
 describe('getOutputDir', () => {
